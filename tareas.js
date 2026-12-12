@@ -25,23 +25,30 @@ function agregarTarea() {
     mostrarTareas();
      }
     
-function mostrarTareas() {
+function mostrarTareas(tareasAMostrar = misTareas) {
     let lista = document.getElementById("lista-tareas");
     lista.innerHTML = ""; // Limpiamos la pantalla
+    //OJO: Ahora recorremos el parametro "tareasMostrar"
 
-    for (let i = 0; i < misTareas.length; i++) {
+    for (let i = 0; i < tareasAMostrar.length; i++) {
         let nuevaTarea = document.createElement("li");
-        nuevaTarea.textContent = misTareas[i].texto;
+        nuevaTarea.textContent = tareasAMostrar[i].texto;
+
 
         // --- BOTÓN ELIMINAR ---
+                // --- CREAMOS EL BOTÓN ELIMINAR (Esto es lo que faltaba) ---
         let botonEliminar = document.createElement("button");
         botonEliminar.textContent = "X";
         botonEliminar.style.marginLeft = "10px";
         botonEliminar.style.backgroundColor = "red";
-        botonEliminar.onclick = function() {
-            misTareas.splice(i, 1);
-            guardarEnMemoria();
-            mostrarTareas();
+             botonEliminar.onclick = function() {
+            // Buscamos el índice real en el array original usando el texto
+            let indiceReal = misTareas.findIndex(t => t.texto === tareasAMostrar[i].texto);
+            if (indiceReal !== -1) {
+                misTareas.splice(indiceReal, 1);
+                guardarEnMemoria();
+                mostrarTareas(); // Volvemos a mostrar todo
+            }
         };
 
         // --- BOTÓN COMPLETAR ---
@@ -50,13 +57,16 @@ function mostrarTareas() {
         botonCompletar.style.backgroundColor = "green";
         botonCompletar.style.marginRight = "10px";
         botonCompletar.onclick = function() {
-            misTareas[i].completada = !misTareas[i].completada;
+            let indiceReal = misTareas.findIndex(t => t.texto === tareasAMostrar [i].texto);
+            if (indiceReal !== -1){
+                misTareas[indiceReal].completada = !misTareas[indiceReal].completada;
             guardarEnMemoria();
             mostrarTareas();
+             }
         };
 
         // --- ESTILO SI ESTÁ COMPLETADA ---
-        if (misTareas[i].completada === true) {
+        if (tareasAMostrar[i].completada === true) {
             nuevaTarea.style.textDecoration = "line-through";
             nuevaTarea.style.color = "gray";
         }
@@ -74,3 +84,26 @@ function mostrarTareas() {
 let botonAgregar = document.getElementById("btn-agregar");
 botonAgregar.addEventListener("click", agregarTarea);
 
+let btnPendientes = document.getElementById("btn-pendientes");
+btnPendientes.addEventListener("click", function() {
+    //1. Usamos filter para crear un nuevo array solo con la NO completadas
+    let tareasPendientes = misTareas.filter(function(tarea){
+        return tarea.completada === false;
+    });
+     // 2. Ahora dibujamos SOLO ese array filtrado en pantalla.
+    // (Aquí tendríamos que adaptar tu función mostrarTareas para que acepte 
+    // un array como parámetro, pero para no enredar tu código actual, 
+    // hagamos una prueba en consola):
+    btnPendientes.addEventListener("click", function() {
+    let tareasPendientes = misTareas.filter(function(tarea) {
+        return tarea.completada === false;
+    });
+    
+    // Ahora SÍ, dibujamos el array filtrado en la pantalla
+    mostrarTareas(tareasPendientes);
+    let btnTodas = document.getElementById("btn-todas");
+btnTodas.addEventListener("click", function() {
+    mostrarTareas(); // Al no pasarle parámetros, usa el array completo (misTareas)
+});
+});
+});
