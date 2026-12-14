@@ -33,7 +33,7 @@ function mostrarTareas(tareasAMostrar = misTareas) {
     for (let i = 0; i < tareasAMostrar.length; i++) {
         let nuevaTarea = document.createElement("li");
         nuevaTarea.textContent = tareasAMostrar[i].texto;
-
+    
 
         // --- BOTÓN ELIMINAR ---
                 // --- CREAMOS EL BOTÓN ELIMINAR (Esto es lo que faltaba) ---
@@ -48,7 +48,9 @@ function mostrarTareas(tareasAMostrar = misTareas) {
                 misTareas.splice(indiceReal, 1);
                 guardarEnMemoria();
                 mostrarTareas(); // Volvemos a mostrar todo
+                 
             }
+            
         };
 
         // --- BOTÓN COMPLETAR ---
@@ -76,6 +78,7 @@ function mostrarTareas(tareasAMostrar = misTareas) {
         nuevaTarea.appendChild(botonEliminar);
         lista.appendChild(nuevaTarea);
     }
+    actualizarResumen(); 
 } 
 
 // 🚨 Esta llave cierra el for, la de abajo cierra la función.
@@ -104,6 +107,21 @@ btnPendientes.addEventListener("click", function() {
     let btnTodas = document.getElementById("btn-todas");
 btnTodas.addEventListener("click", function() {
     mostrarTareas(); // Al no pasarle parámetros, usa el array completo (misTareas)
+       
+        
 });
 });
 });
+function actualizarResumen() {
+    // 1. Filtramos las pendientes (las que NO están completadas)
+    let pendientes = misTareas.filter(function(tarea) {
+        return tarea.completada === false;
+    });
+
+    // 2. Obtenemos el total de tareas
+    let total = misTareas.length;
+
+    // 3. Actualizamos el HTML
+    let resumenHTML = document.getElementById("resumen-tareas");
+    resumenHTML.textContent = "📊 Tienes " + pendientes.length + " tareas pendientes de " + total + " en total.";
+}
