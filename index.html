@@ -2,46 +2,196 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Mi preparación ISIL</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotizador Online - Eventos y Animaciones MYR</title>
+        <meta property="og:title" content="Cotizador Online - Eventos y Animaciones MYR">
+    <meta property="og:description" content="Calcula el presupuesto de tu evento en 30 segundos y mira fotos reales de nuestros montajes.">
+    <meta property="og:image" content="https://cotizador-eventos-myr.netlify.app/imagenes/toldo-estelar.jpg">
+    <meta property="og:type" content="website">
+
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f4f9; display: flex; justify-content: center; padding: 10px; margin: 0; }
+        .contenedor { background: white; padding: 18px 22px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 520px; box-sizing: border-box; }
+        h2 { text-align: center; color: #333; margin: 0; font-size: 20px; }
+        .subtitulo { text-align: center; color: #e67e22; font-size: 13px; font-weight: bold; }
+        .ruc { text-align: center; font-size: 11.5px; color: #666; margin-bottom: 12px; }
+        .caja-cliente { background: #f9f9fb; padding: 10px; border-radius: 8px; border: 1px solid #e1e4e8; margin-bottom: 12px; }
+        .grupo { margin-bottom: 11px; text-align: left; }
+        .fila-doble { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        label { display: block; font-weight: 600; margin-bottom: 4px; color: #444; font-size: 13px; }
+        input[type="text"], input[type="date"], input[type="number"], select { width: 100%; padding: 7px 9px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 13.5px; background: white; }
+        .checkbox-grupo { display: flex; align-items: center; gap: 7px; margin-top: 6px; font-weight: normal; cursor: pointer; font-size: 13px; }
+        .alerta-amistosa { background: #fef9e7; border-left: 4px solid #f1c40f; color: #7d6608; padding: 8px 10px; border-radius: 6px; font-size: 12.5px; margin-top: 6px; display: none; }
+        .nota-pequena { font-size: 11px; color: #777; margin-top: 2px; }
+        .btn-calcular { width: 100%; background: #e67e22; color: white; border: none; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 6px; }
+        .btn-calcular:hover { background: #d35400; }
+        .resumen { background: #fff8f2; border: 1px solid #f5cba7; padding: 12px; border-radius: 8px; margin-top: 12px; }
+        .total { font-size: 21px; font-weight: bold; color: #d35400; text-align: right; margin-top: 8px; border-top: 1px dashed #e67e22; padding-top: 6px; }
+        .vista-previa-titulo { font-weight: bold; margin-top: 15px; color: #333; font-size: 14px; }
+        .galeria { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+        .tarjeta-img { border: 1px solid #eee; border-radius: 8px; overflow: hidden; text-align: center; background: #fafafa; cursor: pointer; }
+        .tarjeta-img img { width: 100%; height: 120px; object-fit: cover; display: block; }
+        .tarjeta-img span { display: block; font-size: 11.5px; padding: 5px; color: #555; font-weight: 600; }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; flex-direction: column; padding: 15px; box-sizing: border-box; }
+        .modal img { max-width: 95%; max-height: 75%; border-radius: 10px; }
+        .modal p { color: white; font-size: 16px; margin-top: 12px; font-weight: bold; text-align: center; }
+        .cerrar-modal { position: absolute; top: 15px; right: 25px; color: white; font-size: 38px; font-weight: bold; cursor: pointer; }
+        .btn-whatsapp { width: 100%; background: #25D366; color: white; border: none; padding: 13px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 12px; }
+        .btn-whatsapp:hover { background: #1ebe5d; }
+    </style>
 </head>
-<link rel="stylesheet" href="styles.css">
 <body>
-    <h2>Hola, soy luis</h2>
-    <p>Estoy preparándome para Desarrollo de Software en ISIL.</p>
-    <p>Mi objetivo: dominar matemáticas y crear proyectos reales.</p>
-   <!-- Conectando el cerebro del cajero -->
-    <p><strong>cumpliré mi objetivo sin importar cuánto me cueste</strong></p>
-    <p><em>empezaré la semana con fuerza</em></p>
-    <!--... tus textos anteriores...-->
-    <hr> <!--Esto es solo una linea divisoria -->
-<div class="tarjeta-cajero">
-    <br><br>
-    <button onclick="cambiarColorFondo()" style="background-color: #e67e22;">cambiarColorFondo</button>
-    <button onclick="convertirBinario()" style="background-color: #8e44ad; margin-top: 10px;">convertir a Binario</button>
-    <h2> Cajero Automatico Virtual</h2>
-    <button onclick="pedirClave()" style="background-color: #3498db; margin-bottom:15px;">verificar Clave</button>
-    <p>Tu saldo actual es de: <strong id = "saldo-pantalla">s/450.00</strong></p>
 
-    <!--Aqui el usuario escribira el monto-->
-    <label for="monto">Monto a retirar</label>
-    <input type="number" id = "monto" placeholder = "Ejemplo: 100">
+<div class="contenedor">
+    <h2>Cotizador de Eventos 🎉</h2>
+    <div class="subtitulo">Eventos y Animaciones MYR</div>
+    <div class="ruc">RUC: <strong>20538662128</strong></div>
 
-    <!--Este es el boton que ejecutara la magia-->
-    <button onclick="realizarRetiro()">Retirar Dinero</button>
-    <!--Aqui aparecera el mensaje de exito o error-->
-    <h3 id="resultado"></h3>
-    <!--Aqui aparecera la lista de movimiento-->
-<div id="historial" style="margin-top: 20px; text-align: left; font-size: 14px; color: #555;">
-    <h4>historial de movimientos:</h4>
-    <ul id="lista-movimientos"></ul>
+    <div class="caja-cliente">
+        <div class="grupo" style="margin-bottom: 8px;">
+            <label for="cliente-nombre">Nombre completo o Empresa:</label>
+            <input type="text" id="cliente-nombre" placeholder="Ej. María Pérez / Inversiones SAC">
+        </div>
+        <div class="fila-doble">
+            <div>
+                <label for="cliente-fecha">Fecha del evento:</label>
+                <input type="date" id="cliente-fecha">
+            </div>
+            <div>
+                <label for="distrito">Distrito del evento:</label>
+                <select id="distrito">
+                    <option value="santa-anita">Santa Anita</option>
+                    <option value="ate">Ate / Salamanca</option>
+                    <option value="el-agustino">El Agustino</option>
+                    <option value="la-molina">La Molina</option>
+                    <option value="san-borja">San Borja / Surco</option>
+                    <option value="san-juan-lurigancho">San Juan de Lurigancho</option>
+                    <option value="miraflores-san-isidro">Miraflores / San Isidro</option>
+                    <option value="lima-centro">Cercado / Lince / Jesús María</option>
+                    <option value="lima-norte">Lima Norte (Los Olivos, SMP, etc.)</option>
+                    <option value="lima-sur">Lima Sur (Chorrillos, SJM, etc.)</option>
+                    <option value="otro">Otro distrito de Lima</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="grupo">
+        <label for="invitados">Cantidad de invitados:</label>
+        <input type="number" id="invitados" value="50" min="0">
+        <label class="checkbox-grupo">
+            <input type="checkbox" id="incluir-buffet" data-img="imagenes/buffet.jpg">
+            Incluir Buffet Todo Incluido: comida, brindis, menaje y personal (S/ 50 por pers.)
+        </label>
+    </div>
+
+    <div class="grupo" style="background: #fdfefe; border: 1px solid #e5e8e8; padding: 10px; border-radius: 8px;">
+        <label for="tipo-toldo">Tipo de Toldo:</label>
+        <select id="tipo-toldo">
+            <option value="ninguno" data-img="">Sin toldo</option>
+            <option value="basico" data-img="imagenes/decoracion-basico.jpg">Toldo Básico</option>
+            <option value="dos-estrellas" data-img="imagenes/toldo-dos-estrellas.jpg">Toldo 2 Estrellas</option>
+            <option value="tres-estrellas" data-img="imagenes/toldo-tres-estrellas.jpg">Toldo 3 Estrellas</option>
+            <option value="cuatro-estrellas" data-img="imagenes/toldo-cuatro-estrellas.jpg">Toldo 4 Estrellas</option>
+            <option value="cinco-estrellas" data-img="imagenes/toldo-cinco-estrellas.jpg">Toldo 5 Estrellas Gala</option>
+            <option value="estelar" data-img="imagenes/toldo-estelar.jpg">Toldo Estelar</option>
+            <option value="arabe" data-img="imagenes/toldo-arabe.jpg">Toldo Árabe</option>
+            <option value="castillo" data-img="imagenes/toldo-castillo.jpg">Toldo Castillo Temático</option>
+        </select>
+
+        <div id="bloque-medidas-toldo" style="display: none; margin-top: 8px;">
+            <label>Ingresa las medidas de tu espacio (metros):</label>
+            <div class="fila-doble">
+                <div><input type="number" id="toldo-ancho" placeholder="Ancho (m)" value="10" min="1"></div>
+                <div><input type="number" id="toldo-largo" placeholder="Largo (m)" value="15" min="1"></div>
+            </div>
+            <div class="nota-pequena" id="info-m2-toldo">Área calculada: 150 m²</div>
+            <div class="alerta-amistosa" id="alerta-toldo"></div>
+        </div>
+    </div>
+
+    <div class="grupo fila-doble">
+        <div>
+            <label for="sillas">Tipo de sillas (1 x invitado):</label>
+            <select id="sillas">
+                <option value="0" data-img="">Sin sillas (S/ 0)</option>
+                <option value="2" data-img="">Sillas Plásticas (S/ 2 c/u)</option>
+                <option value="3" data-img="imagenes/sillas-vestidas.jpg">Sillas Vestidas (S/ 3 c/u)</option>
+                <option value="5" data-img="imagenes/mesas-y-sillas-metalicas-doradas.jpg">Sillas Metálicas Doradas (S/ 5 c/u)</option>
+            </select>
+        </div>
+        <div>
+            <label for="salitas-lounge">Salitas Lounge (S/ 250 c/juego):</label>
+            <input type="number" id="salitas-lounge" value="0" min="0" data-img="imagenes/salitas-longe.jpg">
+            <div class="nota-pequena">Cada juego es para 6 pers.</div>
+        </div>
+    </div>
+
+    <div class="grupo fila-doble">
+        <div>
+            <label for="mesas-redondas">Mesas Redondas (S/ 40 c/u):</label>
+            <input type="number" id="mesas-redondas" value="0" min="0" data-img="imagenes/decoracio-de-mesa.jpg">
+        </div>
+        <div>
+            <label for="mesas-largas">Mesas Largas (S/ 50 c/u):</label>
+            <input type="number" id="mesas-largas" value="0" min="0" data-img="imagenes/mesas-largas.jpg">
+        </div>
+    </div>
+
+    <div class="grupo fila-doble">
+        <div>
+            <label for="pista-lineal">Pista de Baile (S/ 50 x m lineal):</label>
+            <input type="number" id="pista-lineal" value="0" min="0" data-img="imagenes/pista-de-baile.jpg">
+            <div class="nota-pequena">Módulo de 1.20 x 2.40m</div>
+        </div>
+        <div>
+            <label for="grass-m2">Alquiler Grass Sintético (S/ 5 x m²):</label>
+            <input type="number" id="grass-m2" value="0" min="0" data-img="imagenes/gras-sintetico.jpg">
+            <div class="nota-pequena">Ingresa los m² a cubrir</div>
+        </div>
+    </div>
+
+    <div class="grupo">
+        <label>Paquetes y Servicios Adicionales:</label>
+        <label class="checkbox-grupo">
+            <input type="checkbox" class="extra-check" value="1800" data-img="imagenes/decoracion-salon.jpg" data-nombre="Decoración Integral Casa/Salón (200m²)">
+            Decoración de Casa o Salón hasta 200m² (+S/ 1,800)
+        </label>
+       <label class="checkbox-grupo">
+            <input type="checkbox" class="extra-check" value="300" data-img="imagenes/barra-de-bar.jpg" data-nombre="Barra de Bar">
+            Barra de Bar (+S/ 300)
+        </label>
+        <label class="checkbox-grupo">
+            <input type="checkbox" class="extra-check" value="1500" data-img="imagenes/estrado.jpg" data-nombre="Equipo de Sonido y Luces Estándar">
+            Equipo de Sonido y Luces Estándar (+S/ 1,500)
+        </label>
+        <label class="checkbox-grupo">
+            <input type="checkbox" class="extra-check" value="1500" data-img="imagenes/toldo-boda.jpg" data-nombre="Servicio de Filmación Profesional">
+            Servicio de Filmación Profesional (+S/ 1,500)
+        </label>
+    </div>
+
+    <button type="button" class="btn-calcular" id="btn-calcular">📊 Realizar Cotización</button>
+
+    <div class="resumen" id="caja-resumen">
+        <div id="detalle-calculo" style="font-size: 13px; color: #555; line-height: 1.5;"></div>
+        <div class="total" id="total-final">Inversión Total: S/ 0</div>
+    </div>
+
+    <div id="seccion-visual" style="display: none;">
+        <div class="vista-previa-titulo">📸 Así lucirá tu evento (toca para ampliar):</div>
+        <div class="galeria" id="galeria-preview"></div>
+    </div>
+
+    <button type="button" class="btn-whatsapp" id="btn-whatsapp">📲 Enviar Cotización por WhatsApp</button>
 </div>
 
-    <button onclick="realizarDeposito()">Depositar Dinero</button>
+<div id="modal-visor" class="modal">
+    <span class="cerrar-modal" id="cerrar-modal">&times;</span>
+    <img id="img-ampliada" src="" alt="Vista previa">
+    <p id="titulo-ampliado"></p>
 </div>
-    <!--...el script se queda igual...-->
 
-
-
-    <script src="cajero.js"></script>
+<script src="cotiza_tu_evento.js"></script>
 </body>
 </html>
